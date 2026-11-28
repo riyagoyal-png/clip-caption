@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bgRaw" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35393E"/>
+      <stop offset="100%" stop-color="#22262A"/>
+    </linearGradient>
+    <linearGradient id="shirtRaw" x1="280" y1="220" x2="460" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A5560"/>
+      <stop offset="100%" stop-color="#2D343B"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgRaw)"/>
+  <!-- Studio wall panels & shelf -->
+  <rect x="440" y="70" width="170" height="10" rx="3" fill="#2A2E33"/>
+  <rect x="480" y="34" width="38" height="36" rx="4" fill="#3D434A"/>
+  <rect x="530" y="46" width="24" height="24" rx="12" fill="#464D55"/>
+  <!-- Creator silhouette in plaid shirt -->
+  <path d="M250 400C258 292 318 248 390 248C462 248 522 292 530 400H250Z" fill="url(#shirtRaw)"/>
+  <circle cx="390" cy="175" r="56" fill="#C9A894"/>
+  <path d="M336 164C338 124 364 106 392 106C424 106 446 126 446 164C436 142 418 134 390 134C364 134 346 144 336 164Z" fill="#2B2E33"/>
+  <!-- Foreground DSLR camera on tripod -->
+  <rect x="92" y="128" width="128" height="92" rx="12" fill="#171A1D" stroke="#4D545C" stroke-width="3"/>
+  <circle cx="195" cy="174" r="32" fill="#101214" stroke="#626A73" stroke-width="4"/>
+  <circle cx="195" cy="174" r="18" fill="#252A30"/>
+  <rect x="132" y="112" width="44" height="16" rx="4" fill="#1D2024"/>
+  <path d="M148 220L106 400M156 220L156 400M164 220L210 400" stroke="#181B1E" stroke-width="14" stroke-linecap="round"/>
+</svg>

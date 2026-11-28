@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" fill="none">
+  <defs>
+    <linearGradient id="skyGold" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="70%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="hillsBack" x1="0" y1="220" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3F6280"/>
+      <stop offset="100%" stop-color="#224640"/>
+    </linearGradient>
+    <linearGradient id="hillsFront" x1="0" y1="310" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D6A4F"/>
+      <stop offset="100%" stop-color="#1B4332"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="560" fill="url(#skyGold)"/>
+  <ellipse cx="145" cy="95" rx="95" ry="34" fill="#FFFFFF" fill-opacity="0.72"/>
+  <ellipse cx="225" cy="128" rx="80" ry="26" fill="#FFFFFF" fill-opacity="0.58"/>
+  <path d="M0 285Q95 225 190 275T360 255V560H0V285Z" fill="url(#hillsBack)"/>
+  <path d="M0 345Q115 300 220 355T360 330V560H0V345Z" fill="url(#hillsFront)"/>
+  <!-- Hillside town rooftops -->
+  <g fill="#E2E8F0" fill-opacity="0.88">
+    <rect x="64" y="388" width="22" height="14" rx="2"/>
+    <rect x="96" y="402" width="26" height="16" rx="2"/>
+    <rect x="138" y="395" width="20" height="14" rx="2"/>
+    <rect x="172" y="418" width="28" height="16" rx="2"/>
+    <rect x="218" y="406" width="24" height="14" rx="2"/>
+  </g>
+</svg>

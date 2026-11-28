@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#30231B"/>
+      <stop offset="55%" stop-color="#1E2528"/>
+      <stop offset="100%" stop-color="#14181C"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(130 165) scale(165)">
+      <stop offset="0%" stop-color="#F7CF2D" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#E08E36" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E08E36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shirtWarm" x1="280" y1="220" x2="480" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F5660"/>
+      <stop offset="100%" stop-color="#132D35"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgWarm)"/>
+  <circle cx="130" cy="165" r="165" fill="url(#lampGlow)"/>
+  <!-- Warm studio desk lamp -->
+  <path d="M98 156C98 128 162 128 162 156H98Z" fill="#FDE047"/>
+  <rect x="126" y="156" width="8" height="110" fill="#52463A"/>
+  <!-- Plant leaves & shelf -->
+  <ellipse cx="485" cy="145" rx="34" ry="18" transform="rotate(-20 485 145)" fill="#2D6A4F"/>
+  <ellipse cx="520" cy="130" rx="38" ry="18" transform="rotate(24 520 130)" fill="#40916C"/>
+  <!-- Creator in vibrant teal-graded lighting -->
+  <path d="M238 400C248 286 312 242 388 242C464 242 528 286 538 400H238Z" fill="url(#shirtWarm)"/>
+  <circle cx="388" cy="170" r="56" fill="#E3B396"/>
+  <path d="M334 160C336 120 362 102 390 102C422 102 444 122 444 160C434 138 416 130 388 130C362 130 344 140 334 160Z" fill="#23201E"/>
+</svg>
