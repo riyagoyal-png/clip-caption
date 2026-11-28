@@ -11,8 +11,8 @@ export function HeroPreviewMockup() {
   const [selectedTool, setSelectedTool] = useState<EditingToolOption>('Captions');
 
   return (
-    <div className="relative flex items-center justify-center py-[0.5rem] sm:py-0">
-      <div className="relative flex origin-center scale-[0.92] items-center sm:scale-100">
+    <div className="relative flex max-w-full items-center justify-center overflow-hidden py-[0.5rem] sm:overflow-visible sm:py-0">
+      <div className="relative flex origin-center scale-[0.82] items-center sm:scale-100">
         {/* Decorative cyan motion burst lines matching top-left of tilted video card */}
         <svg
           viewBox="0 0 26 26"

@@ -22,8 +22,8 @@ export function EditorTopBar({
   onExport,
 }: EditorTopBarProps) {
   return (
-    <header className="flex h-[3.25rem] shrink-0 items-center justify-between gap-[0.75rem] border-b border-[var(--color-border-subtle)] bg-[var(--color-editor-bar)] px-[0.875rem] sm:px-[1.25rem]">
-      <div className="flex min-w-0 items-center gap-[0.75rem]">
+    <header className="flex h-[3.25rem] shrink-0 items-center justify-between gap-[0.5rem] border-b border-[var(--color-border-subtle)] bg-[var(--color-editor-bar)] px-[0.75rem] sm:gap-[0.75rem] sm:px-[1.25rem]">
+      <div className="flex min-w-0 flex-1 items-center gap-[0.5rem] sm:gap-[0.75rem]">
         <Button
           variant="secondary"
           size="sm"

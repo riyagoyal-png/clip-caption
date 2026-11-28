@@ -41,48 +41,161 @@ export function EditorTimeline({
     <div className="relative flex shrink-0 flex-col overflow-hidden bg-[var(--color-editor-timeline)]">
       <div className="flex overflow-x-auto">
         {/* Sticky Left Track Labels */}
-        <div className="sticky left-0 z-20 w-[6.5rem] shrink-0 border-r border-[var(--color-editor-track-border)] bg-[var(--color-editor-bar)] sm:w-[7.5rem]">
+        <div className="sticky left-0 z-20 w-[5.875rem] shrink-0 border-r border-[var(--color-editor-track-border)] bg-[var(--color-editor-bar)] sm:w-[7.5rem]">
           <div className="h-[1.5rem] border-b border-[var(--color-editor-track-border)]" />
 
-          <div className="flex h-[2.5rem] items-center gap-[0.5rem] border-b border-[var(--color-editor-track-border)] px-[0.75rem] text-2xs font-medium text-[var(--color-text-secondary)]">
-            <span aria-hidden="true">🎞</span>
+          <div className="flex h-[2.5rem] items-center gap-[0.4375rem] border-b border-[var(--color-editor-track-border)] px-[0.625rem] text-2xs font-medium text-[var(--color-text-secondary)] sm:px-[0.75rem]">
+            <svg
+              viewBox="0 0 14 14"
+              className="h-[0.75rem] w-[0.75rem] shrink-0"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="2"
+                y="2.5"
+                width="10"
+                height="9"
+                rx="1.5"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path d="M4.5 2.5V11.5M9.5 2.5V11.5" stroke="currentColor" strokeWidth="1.1" />
+            </svg>
             <span>Video</span>
           </div>
 
-          <div className="flex h-[2.375rem] items-center justify-between gap-[0.375rem] border-b border-[var(--color-editor-track-border)] px-[0.75rem] text-2xs font-medium text-[var(--color-text-secondary)]">
-            <span className="flex items-center gap-[0.4375rem]">
-              <span aria-hidden="true">💬</span>
+          <div className="flex h-[2.375rem] items-center justify-between gap-[0.25rem] border-b border-[var(--color-editor-track-border)] px-[0.625rem] text-2xs font-medium text-[var(--color-text-secondary)] sm:px-[0.75rem]">
+            <span className="flex items-center gap-[0.375rem]">
+              <svg
+                viewBox="0 0 14 14"
+                className="h-[0.75rem] w-[0.75rem] shrink-0"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="1.75"
+                  y="2.75"
+                  width="10.5"
+                  height="8"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M4 5.75H10M4 7.75H7.5"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+              </svg>
               <span>Captions</span>
             </span>
             <button
               type="button"
               onClick={onToggleCaptionsVisible}
               aria-label={isCaptionsVisible ? 'Hide captions' : 'Show captions'}
-              className="cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+              className="inline-flex h-[1.25rem] w-[1.25rem] shrink-0 cursor-pointer items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
             >
-              {isCaptionsVisible ? '👁' : '🚫'}
+              <svg
+                viewBox="0 0 14 14"
+                className="h-[0.75rem] w-[0.75rem]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1.75 7C2.9 4.85 4.8 3.75 7 3.75C9.2 3.75 11.1 4.85 12.25 7C11.1 9.15 9.2 10.25 7 10.25C4.8 10.25 2.9 9.15 1.75 7Z"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+                <circle cx="7" cy="7" r="1.5" stroke="currentColor" strokeWidth="1.2" />
+                {!isCaptionsVisible ? (
+                  <path
+                    d="M2.5 11.5L11.5 2.5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  />
+                ) : null}
+              </svg>
             </button>
           </div>
 
           {!isWordSelectionMode ? (
             <>
-              <div className="flex h-[1.5rem] items-center gap-[0.5rem] border-b border-[var(--color-editor-track-border)] px-[0.75rem] text-2xs text-[var(--color-text-muted)]">
-                <span aria-hidden="true">∿</span>
+              <div className="flex h-[1.5rem] items-center gap-[0.4375rem] border-b border-[var(--color-editor-track-border)] px-[0.625rem] text-2xs text-[var(--color-text-muted)] sm:px-[0.75rem]">
+                <svg
+                  viewBox="0 0 14 14"
+                  className="h-[0.75rem] w-[0.75rem] shrink-0"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 7H4L5.5 4L7.5 10L9 5.5L10.5 7H12"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
                 <span>SFX</span>
               </div>
 
-              <div className="flex h-[1.5rem] items-center gap-[0.5rem] border-b border-[var(--color-editor-track-border)] px-[0.75rem] text-2xs text-[var(--color-text-muted)]">
-                <span aria-hidden="true">♪</span>
+              <div className="flex h-[1.5rem] items-center gap-[0.4375rem] border-b border-[var(--color-editor-track-border)] px-[0.625rem] text-2xs text-[var(--color-text-muted)] sm:px-[0.75rem]">
+                <svg
+                  viewBox="0 0 14 14"
+                  className="h-[0.75rem] w-[0.75rem] shrink-0"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5.5 10.5V3.75L11 2.75V9.5"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="4.25" cy="10.5" r="1.25" stroke="currentColor" strokeWidth="1.15" />
+                  <circle cx="9.75" cy="9.5" r="1.25" stroke="currentColor" strokeWidth="1.15" />
+                </svg>
                 <span>Music</span>
               </div>
 
-              <div className="flex h-[1.5rem] items-center gap-[0.5rem] border-b border-[var(--color-editor-track-border)] px-[0.75rem] text-2xs text-[var(--color-text-muted)]">
-                <span aria-hidden="true">✦</span>
+              <div className="flex h-[1.5rem] items-center gap-[0.4375rem] border-b border-[var(--color-editor-track-border)] px-[0.625rem] text-2xs text-[var(--color-text-muted)] sm:px-[0.75rem]">
+                <svg
+                  viewBox="0 0 14 14"
+                  className="h-[0.75rem] w-[0.75rem] shrink-0"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 2L8 5L11 6L8 7L7 10L6 7L3 6L6 5L7 2Z"
+                    stroke="currentColor"
+                    strokeWidth="1.15"
+                    strokeLinejoin="round"
+                  />
+                </svg>
                 <span>Effects</span>
               </div>
 
-              <div className="flex h-[1.5rem] items-center gap-[0.5rem] px-[0.75rem] text-2xs text-[var(--color-text-muted)]">
-                <span aria-hidden="true">🎬</span>
+              <div className="flex h-[1.5rem] items-center gap-[0.4375rem] px-[0.625rem] text-2xs text-[var(--color-text-muted)] sm:px-[0.75rem]">
+                <svg
+                  viewBox="0 0 14 14"
+                  className="h-[0.75rem] w-[0.75rem] shrink-0"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="2"
+                    y="3"
+                    width="10"
+                    height="8"
+                    rx="1.5"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  />
+                  <path d="M5.5 5.25L8.75 7L5.5 8.75V5.25Z" fill="currentColor" />
+                </svg>
                 <span>B-roll</span>
               </div>
             </>

@@ -39,7 +39,7 @@ export function RecentProjectsSection({
 }: RecentProjectsSectionProps) {
   return (
     <section id="recent-projects" aria-labelledby="recent-projects-heading">
-      <div className="flex items-start justify-between gap-[1rem]">
+      <div className="flex flex-col gap-[0.625rem] sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-[0.625rem]">
           <span
             aria-hidden="true"

@@ -255,76 +255,78 @@ export function EditorTimelineControls({
         </button>
       </div>
 
-      {/* Right Zoom Cluster */}
-      <div className="hidden items-center gap-[0.5rem] md:flex">
-        <button
-          type="button"
-          aria-label="Zoom out timeline"
-          onClick={() => {
-            onZoomChange(Math.max(0.75, Number((zoomLevel - 0.25).toFixed(2))));
-          }}
-          className="inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="h-[0.8125rem] w-[0.8125rem]"
-            fill="none"
-            aria-hidden="true"
+      {/* Right Zoom & Collapse Cluster */}
+      <div className="flex items-center gap-[0.375rem]">
+        <div className="hidden items-center gap-[0.5rem] md:flex">
+          <button
+            type="button"
+            aria-label="Zoom out timeline"
+            onClick={() => {
+              onZoomChange(Math.max(0.75, Number((zoomLevel - 0.25).toFixed(2))));
+            }}
+            className="inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
           >
-            <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.35" />
-            <path
-              d="M5.25 7H8.75M10.2 10.2L13 13"
-              stroke="currentColor"
-              strokeWidth="1.35"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 16 16"
+              className="h-[0.8125rem] w-[0.8125rem]"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.35" />
+              <path
+                d="M5.25 7H8.75M10.2 10.2L13 13"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
 
-        <input
-          type="range"
-          min={0.75}
-          max={2}
-          step={0.25}
-          value={zoomLevel}
-          onChange={(event) => {
-            onZoomChange(Number(event.target.value));
-          }}
-          aria-label="Timeline zoom"
-          className="h-[0.25rem] w-[4.5rem] cursor-pointer accent-[var(--color-primary)]"
-        />
+          <input
+            type="range"
+            min={0.75}
+            max={2}
+            step={0.25}
+            value={zoomLevel}
+            onChange={(event) => {
+              onZoomChange(Number(event.target.value));
+            }}
+            aria-label="Timeline zoom"
+            className="h-[0.25rem] w-[4.5rem] cursor-pointer accent-[var(--color-primary)]"
+          />
 
-        <button
-          type="button"
-          aria-label="Zoom in timeline"
-          onClick={() => {
-            onZoomChange(Math.min(2, Number((zoomLevel + 0.25).toFixed(2))));
-          }}
-          className="inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="h-[0.8125rem] w-[0.8125rem]"
-            fill="none"
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-label="Zoom in timeline"
+            onClick={() => {
+              onZoomChange(Math.min(2, Number((zoomLevel + 0.25).toFixed(2))));
+            }}
+            className="inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
           >
-            <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.35" />
-            <path
-              d="M5.25 7H8.75M7 5.25V8.75M10.2 10.2L13 13"
-              stroke="currentColor"
-              strokeWidth="1.35"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 16 16"
+              className="h-[0.8125rem] w-[0.8125rem]"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.35" />
+              <path
+                d="M5.25 7H8.75M7 5.25V8.75M10.2 10.2L13 13"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          onClick={onFitZoom}
-          className="cursor-pointer rounded-[var(--radius-sm)] px-[0.375rem] py-[0.125rem] text-2xs font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-elevated)]"
-        >
-          Fit
-        </button>
+          <button
+            type="button"
+            onClick={onFitZoom}
+            className="cursor-pointer rounded-[var(--radius-sm)] px-[0.375rem] py-[0.125rem] text-2xs font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-elevated)]"
+          >
+            Fit
+          </button>
+        </div>
 
         <button
           type="button"

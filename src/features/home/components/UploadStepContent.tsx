@@ -125,7 +125,7 @@ export function UploadStepContent({
         </div>
 
         {selectedFileName ? (
-          <p className="mt-[0.5rem] text-xs text-[var(--color-text-secondary)]">
+          <p className="mt-[0.5rem] max-w-full truncate px-[0.5rem] text-xs text-[var(--color-text-secondary)]">
             Selected:{' '}
             <span className="font-medium text-[var(--color-text-primary)]">{selectedFileName}</span>
           </p>

@@ -14,7 +14,7 @@ export function HeroBanner({ onDismiss }: HeroBannerProps) {
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss promo banner"
-        className="absolute -top-[0.5rem] -right-[0.5rem] z-30 inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-inverse)] text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform hover:scale-105"
+        className="absolute top-[0.625rem] right-[0.625rem] z-30 inline-flex h-[1.5rem] w-[1.5rem] cursor-pointer items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-surface-inverse)] text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform hover:scale-105 sm:-top-[0.5rem] sm:-right-[0.5rem]"
       >
         <svg viewBox="0 0 14 14" className="h-[0.75rem] w-[0.75rem]" aria-hidden="true">
           <path

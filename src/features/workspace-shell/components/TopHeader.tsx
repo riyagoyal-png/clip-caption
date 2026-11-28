@@ -43,13 +43,13 @@ export function TopHeader({
   const initials = profile?.initials ?? 'RI';
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky)] flex h-[var(--spacing-topbar)] items-center justify-between gap-[0.75rem] border-b border-[var(--color-border-subtle)] bg-[var(--color-shell)] px-[1rem] md:px-[1.5rem]">
-      <div className="flex min-w-0 flex-1 items-center gap-[0.625rem]">
+    <header className="sticky top-0 z-[var(--z-sticky)] flex min-h-[var(--spacing-topbar)] flex-wrap items-center justify-between gap-x-[0.5rem] gap-y-[0.5rem] border-b border-[var(--color-border-subtle)] bg-[var(--color-shell)] px-[0.875rem] py-[0.5rem] sm:h-[var(--spacing-topbar)] sm:flex-nowrap sm:gap-[0.75rem] sm:py-0 md:px-[1.5rem]">
+      <div className="flex items-center lg:hidden">
         <button
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="inline-flex h-[2.125rem] w-[2.125rem] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] lg:hidden"
+          className="inline-flex h-[2.125rem] w-[2.125rem] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
         >
           <svg
             viewBox="0 0 20 20"
@@ -65,43 +65,43 @@ export function TopHeader({
             />
           </svg>
         </button>
+      </div>
 
-        <div className="relative flex w-full max-w-[34rem] items-center">
-          <svg
-            viewBox="0 0 20 20"
-            className="pointer-events-none absolute left-[0.75rem] h-[0.9375rem] w-[0.9375rem] text-[var(--color-text-muted)]"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-            <path
-              d="M13.2 13.2L16.5 16.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <label htmlFor="workspace-search" className="sr-only">
-            Search projects and templates
-          </label>
-          <input
-            ref={searchInputRef}
-            id="workspace-search"
-            type="search"
-            value={searchQuery}
-            onChange={(event) => {
-              onSearchChange(event.target.value);
-            }}
-            placeholder="Search projects, templates..."
-            className="h-[2.25rem] w-full rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)] pr-[3.25rem] pl-[2.25rem] text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-border-primary)] focus:outline-none"
+      <div className="order-3 relative flex w-full min-w-0 items-center sm:order-none sm:max-w-[34rem] sm:flex-1">
+        <svg
+          viewBox="0 0 20 20"
+          className="pointer-events-none absolute left-[0.75rem] h-[0.9375rem] w-[0.9375rem] text-[var(--color-text-muted)]"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
+          <path
+            d="M13.2 13.2L16.5 16.5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
           />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[0.625rem] hidden text-2xs text-[var(--color-text-muted)] sm:inline"
-          >
-            (⌘K)
-          </span>
-        </div>
+        </svg>
+        <label htmlFor="workspace-search" className="sr-only">
+          Search projects and templates
+        </label>
+        <input
+          ref={searchInputRef}
+          id="workspace-search"
+          type="search"
+          value={searchQuery}
+          onChange={(event) => {
+            onSearchChange(event.target.value);
+          }}
+          placeholder="Search projects, templates..."
+          className="h-[2.25rem] w-full rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)] pr-[0.75rem] pl-[2.25rem] text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-border-primary)] focus:outline-none sm:pr-[3.75rem]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[0.625rem] hidden text-2xs text-[var(--color-text-muted)] sm:inline"
+        >
+          Ctrl+K
+        </span>
       </div>
 
       <div className="flex shrink-0 items-center gap-[0.5rem] sm:gap-[0.625rem]">

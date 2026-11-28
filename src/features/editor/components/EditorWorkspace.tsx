@@ -206,6 +206,8 @@ export function EditorWorkspace() {
     } else {
       setSelectedWordIds([word.id]);
     }
+    setIsHookTextOpen(false);
+    setRightSidebarMode('captions');
   };
 
   const handleDeleteSelected = () => {
@@ -343,7 +345,7 @@ export function EditorWorkspace() {
   };
 
   return (
-    <div className="flex h-screen min-h-[38rem] flex-col overflow-hidden bg-[var(--color-editor-canvas)] text-[var(--color-text-primary)]">
+    <div className="flex min-h-dvh flex-col bg-[var(--color-editor-canvas)] text-[var(--color-text-primary)] md:h-dvh md:min-h-[38rem] md:overflow-hidden">
       <EditorTopBar
         videoTitle={videoTitle}
         canUndo={historyIndex > 0}
@@ -488,7 +490,7 @@ export function EditorWorkspace() {
               }}
               className="fixed inset-0 z-[var(--z-drawer)] bg-[var(--color-overlay-scrim)] backdrop-blur-xs lg:hidden"
             />
-            <div className="fixed inset-y-0 right-0 z-[var(--z-drawer)] h-full min-h-0 w-full max-w-[22rem] shadow-[var(--shadow-floating)] lg:static lg:z-auto lg:h-full lg:w-[20.5rem] lg:max-w-none lg:shrink-0 lg:shadow-none xl:w-[21.5rem]">
+            <div className="fixed inset-y-0 right-0 z-[var(--z-drawer)] h-full min-h-0 w-full max-w-[calc(100vw-2rem)] shadow-[var(--shadow-floating)] sm:max-w-[22rem] lg:static lg:z-auto lg:h-full lg:w-[20.5rem] lg:max-w-none lg:shrink-0 lg:shadow-none xl:w-[21.5rem]">
               {isCaptionsSidebarOpen ? <CaptionsSidebar {...sidebarProps} /> : null}
               {isVideoSidebarOpen ? (
                 <VideoSettingsSidebar

@@ -57,7 +57,7 @@ export function EditorCanvas({
         onClick={onTogglePreview}
         aria-pressed={isPreviewMode}
         className={cn(
-          'absolute top-[0.875rem] right-[1rem] z-10 inline-flex cursor-pointer items-center gap-[0.375rem] rounded-[var(--radius-full)] border px-[0.875rem] py-[0.375rem] text-xs font-medium transition-colors',
+          'absolute top-[0.5rem] right-[0.5rem] z-10 inline-flex cursor-pointer items-center gap-[0.375rem] rounded-[var(--radius-full)] border px-[0.75rem] py-[0.3125rem] text-xs font-medium transition-colors sm:top-[0.875rem] sm:right-[1rem] sm:px-[0.875rem] sm:py-[0.375rem]',
           isPreviewMode
             ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-text-inverse)]'
             : 'border-[var(--color-status-pill-border)] bg-[var(--color-status-pill-bg)] text-[var(--color-primary)] hover:border-[var(--color-primary)]',
@@ -80,7 +80,7 @@ export function EditorCanvas({
       </button>
 
       {/* Centered 9:16 Video Frame */}
-      <div className="relative aspect-[9/16] h-full max-h-[21rem] w-auto overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[linear-gradient(165deg,var(--color-surface-elevated)_0%,var(--color-canvas)_75%,var(--color-primary-muted)_100%)] shadow-[var(--shadow-floating)] xl:max-h-[25rem]">
+      <div className="relative aspect-[9/16] h-[16rem] w-auto overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[linear-gradient(165deg,var(--color-surface-elevated)_0%,var(--color-canvas)_75%,var(--color-primary-muted)_100%)] shadow-[var(--shadow-floating)] md:h-full md:max-h-[21rem] xl:max-h-[25rem]">
         {!isPreviewMode ? (
           <button
             type="button"

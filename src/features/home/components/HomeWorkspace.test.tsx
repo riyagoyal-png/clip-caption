@@ -43,6 +43,8 @@ describe('HomeWorkspace', () => {
     ).not.toBeInTheDocument();
 
     const searchInput = screen.getByRole('searchbox', { name: /search projects and templates/i });
+    expect(screen.queryByText(/⌘/)).not.toBeInTheDocument();
+    expect(screen.getByText('Ctrl+K')).toBeInTheDocument();
     await user.type(searchInput, 'Gold');
 
     expect(screen.getByText('Gold Centre')).toBeInTheDocument();

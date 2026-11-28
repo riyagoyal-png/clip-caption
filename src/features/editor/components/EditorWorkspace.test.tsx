@@ -321,7 +321,7 @@ describe('EditorWorkspace', () => {
       'aria-checked',
       'true',
     );
-    expect(within(videoSidebar).getByText('AI Feature')).toBeInTheDocument();
+    expect(within(videoSidebar).getByRole('img', { name: 'AI feature' })).toBeInTheDocument();
 
     await user.click(within(videoSidebar).getByRole('button', { name: /select vhs effect/i }));
     expect(
@@ -393,7 +393,7 @@ describe('EditorWorkspace', () => {
       name: 'Audio Settings panel',
     });
     expect(within(audioSidebar).getByText('Background music')).toBeInTheDocument();
-    expect(within(audioSidebar).getAllByText('AI Feature')).toHaveLength(2);
+    expect(within(audioSidebar).getAllByRole('img', { name: 'AI feature' })).toHaveLength(2);
     expect(within(audioSidebar).getByText('50%')).toBeInTheDocument();
     expect(within(audioSidebar).getByRole('switch', { name: 'Enhance audio' })).toHaveAttribute(
       'aria-checked',
@@ -415,5 +415,20 @@ describe('EditorWorkspace', () => {
       'aria-checked',
       'false',
     );
+  });
+
+  it('opens the Captions right sidebar when any caption word on the timeline is clicked', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<EditorWorkspace />, { initialEntries: ['/editor'] });
+
+    expect(
+      screen.queryByRole('complementary', { name: 'Captions customization panel' }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Nissan' }));
+
+    expect(
+      await screen.findByRole('complementary', { name: 'Captions customization panel' }),
+    ).toBeInTheDocument();
   });
 });

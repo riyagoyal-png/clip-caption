@@ -28,7 +28,7 @@ export function EditorWarningBanner({ onGetMinutes }: EditorWarningBannerProps) 
       <button
         type="button"
         onClick={onGetMinutes}
-        className="cursor-pointer rounded-[var(--radius-full)] bg-[var(--color-canvas)] px-[0.875rem] py-[0.3125rem] text-2xs font-semibold text-[var(--color-text-on-accent)] transition-opacity hover:opacity-90"
+        className="shrink-0 cursor-pointer rounded-[var(--radius-full)] bg-[var(--color-canvas)] px-[0.875rem] py-[0.3125rem] text-2xs font-semibold text-[var(--color-text-on-accent)] transition-opacity hover:opacity-90"
       >
         Get minutes
       </button>
