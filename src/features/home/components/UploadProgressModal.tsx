@@ -131,7 +131,7 @@ export function UploadProgressModal({
     >
       <DialogContent
         showCloseButton={false}
-        className="max-w-[44rem] overflow-hidden border-[var(--color-border-subtle)] bg-[var(--color-modal-surface)] p-0"
+        className="max-w-[46rem] overflow-hidden border-[var(--color-border-subtle)] bg-[var(--color-modal-surface)] p-0"
       >
         <UploadStepperHeader
           currentStep={currentStep}
@@ -139,7 +139,7 @@ export function UploadProgressModal({
           onStepSelect={setCurrentStep}
         />
 
-        <div className="px-[1.25rem] pt-[1.5rem] pb-[1.75rem] sm:px-[2rem] sm:pt-[1.75rem] sm:pb-[2rem]">
+        <div className="px-[1.25rem] pt-[1.25rem] pb-[1.5rem] sm:px-[2.25rem] sm:pt-[1.5rem] sm:pb-[1.75rem]">
           {currentStep === 'upload' ? (
             <UploadStepContent
               selectedFileName={selectedFileName}

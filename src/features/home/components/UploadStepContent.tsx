@@ -69,15 +69,15 @@ export function UploadStepContent({
     <div>
       <DialogTitle className="text-[1.125rem] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)] sm:text-[1.25rem]">
         Getting your video ready for{' '}
-        <span className="inline-block -rotate-1 font-display font-extrabold tracking-[0.03em] text-[var(--color-accent-highlight)] uppercase">
-          CAPTIONS....
+        <span className="inline-block -rotate-1 font-display font-normal tracking-[0.03em] text-[var(--color-accent-highlight)] uppercase">
+          CAPTIONS...
         </span>
       </DialogTitle>
       <DialogDescription className="mt-[0.25rem] text-xs text-[var(--color-text-muted)]">
-        Hang tight! Select or drop your video, upload it securely, then continue to the next step.
+        Hang tight! We&apos;re securely uploading your video and preparing it for the next step.
       </DialogDescription>
 
-      {/* Center Dual Media Cards Icon */}
+      {/* Center Dual Media Cards Icon matching Figma reference */}
       <div
         onDragOver={(event) => {
           event.preventDefault();
@@ -88,13 +88,26 @@ export function UploadStepContent({
         }}
         onDrop={handleDrop}
         className={cn(
-          'my-[1.5rem] flex flex-col items-center justify-center rounded-[var(--radius-xl)] border border-dashed py-[1.25rem] transition-colors',
+          'mt-[1.5rem] mb-[1.25rem] flex flex-col items-center justify-center rounded-[var(--radius-xl)] border border-dashed py-[0.75rem] transition-colors',
           isDragging
             ? 'border-[var(--color-primary)] bg-[var(--color-primary-muted)]/20'
             : 'border-transparent',
         )}
       >
-        <MediaCardsIcon className="h-[3rem] w-[4.25rem]" backFillVar="var(--color-modal-surface)" />
+        <button
+          type="button"
+          aria-label="Select video file"
+          disabled={uploadStatus === 'uploading'}
+          onClick={() => {
+            fileInputRef.current?.click();
+          }}
+          className="cursor-pointer rounded-[var(--radius-lg)] p-[0.25rem] transition-transform hover:scale-105 disabled:cursor-default disabled:hover:scale-100"
+        >
+          <MediaCardsIcon
+            className="h-[3.25rem] w-[4.5rem]"
+            backFillVar="var(--color-modal-surface)"
+          />
+        </button>
 
         <input
           ref={fileInputRef}
@@ -105,45 +118,51 @@ export function UploadStepContent({
           aria-label="Browse video file"
         />
 
-        <div className="mt-[1rem] flex flex-wrap items-center justify-center gap-[0.5rem]">
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={uploadStatus === 'uploading'}
-            onClick={() => {
-              fileInputRef.current?.click();
-            }}
-          >
-            {selectedFileName ? 'Change video file' : 'Browse video file'}
-          </Button>
+        {uploadStatus !== 'uploading' ? (
+          <div className="mt-[0.625rem] flex flex-wrap items-center justify-center gap-x-[0.75rem] gap-y-[0.25rem] text-2xs">
+            <button
+              type="button"
+              onClick={() => {
+                fileInputRef.current?.click();
+              }}
+              className="cursor-pointer font-medium text-[var(--color-primary)] hover:underline"
+            >
+              {selectedFileName ? 'Change video file' : 'Browse video file'}
+            </button>
 
-          {!selectedFileName ? (
-            <Button variant="ghost" size="sm" onClick={onUseSampleVideo}>
-              Use sample video
-            </Button>
-          ) : null}
-        </div>
+            {!selectedFileName ? (
+              <>
+                <span aria-hidden="true" className="text-[var(--color-border-default)]">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={onUseSampleVideo}
+                  className="cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:underline"
+                >
+                  Use sample video
+                </button>
+              </>
+            ) : null}
+          </div>
+        ) : null}
 
         {selectedFileName ? (
-          <p className="mt-[0.5rem] max-w-full truncate px-[0.5rem] text-xs text-[var(--color-text-secondary)]">
+          <p className="mt-[0.375rem] max-w-full truncate px-[0.5rem] text-xs text-[var(--color-text-secondary)]">
             Selected:{' '}
             <span className="font-medium text-[var(--color-text-primary)]">{selectedFileName}</span>
           </p>
-        ) : (
-          <p className="mt-[0.5rem] text-2xs text-[var(--color-text-muted)]">
-            {SUPPORTED_FORMATS_LABEL}
-          </p>
-        )}
+        ) : null}
 
         {fileError ? (
-          <p role="alert" className="mt-[0.5rem] text-xs text-[var(--color-danger)]">
+          <p role="alert" className="mt-[0.375rem] text-xs text-[var(--color-danger)]">
             {fileError}
           </p>
         ) : null}
       </div>
 
       {/* Progress Bar + Telemetry matching Figma layout */}
-      <div className="mx-auto max-w-[27.5rem]">
+      <div className="mx-auto max-w-[30rem]">
         <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
           <span>
             {uploadStatus === 'ready'
@@ -169,7 +188,7 @@ export function UploadStepContent({
           />
         </div>
 
-        <div className="mt-[1.25rem] flex justify-center">
+        <div className="mt-[1.125rem] flex justify-center">
           {uploadStatus === 'idle' ? (
             <button
               type="button"
@@ -186,7 +205,7 @@ export function UploadStepContent({
           )}
         </div>
 
-        <div className="mt-[1rem] flex flex-wrap items-center justify-center gap-x-[1.25rem] gap-y-[0.5rem] text-2xs text-[var(--color-text-secondary)]">
+        <div className="mt-[1rem] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[0.5rem] text-2xs text-[var(--color-text-secondary)]">
           <span className="inline-flex items-center gap-[0.375rem]">
             <svg
               viewBox="0 0 16 16"
@@ -212,6 +231,11 @@ export function UploadStepContent({
             </span>
           </span>
 
+          <span
+            aria-hidden="true"
+            className="hidden h-[0.75rem] w-px bg-[var(--color-border-subtle)] sm:inline-block"
+          />
+
           <span className="inline-flex items-center gap-[0.375rem]">
             <svg
               viewBox="0 0 16 16"
@@ -235,6 +259,11 @@ export function UploadStepContent({
             <span className="tabular-nums">{metrics.speedLabel}</span>
           </span>
 
+          <span
+            aria-hidden="true"
+            className="hidden h-[0.75rem] w-px bg-[var(--color-border-subtle)] sm:inline-block"
+          />
+
           <span className="inline-flex items-center gap-[0.375rem]">
             <svg
               viewBox="0 0 16 16"
@@ -256,7 +285,7 @@ export function UploadStepContent({
       </div>
 
       {/* Explicit step action footer */}
-      <div className="mt-[1.75rem] flex items-center justify-end gap-[0.625rem]">
+      <div className="mt-[1.25rem] flex items-center justify-end gap-[0.625rem]">
         <Button variant="secondary" size="md" onClick={onCancel} className="px-[1.125rem]">
           Cancel
         </Button>

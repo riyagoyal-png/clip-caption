@@ -166,7 +166,7 @@ export function UploadStepperHeader({
                   }
                 }}
                 className={cn(
-                  'flex w-full cursor-pointer items-center gap-[0.5rem] rounded-[var(--radius-lg)] px-[0.625rem] py-[0.375rem] text-left transition-colors sm:w-auto',
+                  'flex w-full shrink-0 cursor-pointer items-center gap-[0.5rem] rounded-[var(--radius-lg)] px-[0.625rem] py-[0.375rem] text-left transition-colors sm:w-auto',
                   isActive
                     ? 'border border-[var(--color-stepper-active-border)] bg-[linear-gradient(90deg,var(--color-stepper-active-bg)_0%,transparent_100%)]'
                     : isAllowed
@@ -216,7 +216,7 @@ export function UploadStepperHeader({
               {index < STEP_ITEMS.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className="mx-[0.5rem] hidden h-px flex-1 border-t border-dashed border-[var(--color-stepper-connector)] sm:block"
+                  className="mx-[0.5rem] hidden h-px min-w-[1.25rem] flex-1 border-t border-dashed border-[var(--color-stepper-connector)] sm:block"
                 />
               ) : null}
             </li>
